@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goodnight Edrian 💜</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd6f6,#f2d7ff,#e7d7ff);
+    overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:float 6s linear infinite;
+    opacity:.4;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:.4;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+.container{
+    width:90%;
+    max-width:520px;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(160,110,200,.25);
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    color:#b44fd7;
+    margin-bottom:10px;
+    font-size:32px;
+}
+
+.subtitle{
+    color:#777;
+    margin-bottom:30px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    margin:10px 0;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+
+#sleepBtn{
+    background:#d8b4fe;
+    color:white;
+    cursor:pointer;
+}
+
+#sleepBtn:hover{
+    background:#c084fc;
+    transform:scale(1.03);
+}
+
+#stayBtn{
+    background:#ffc8dd;
+    color:white;
+    cursor:not-allowed;
+    opacity:.6;
+}
+
+.message{
+    display:none;
+    margin-top:25px;
+    background:#f8e9ff;
+    border-radius:18px;
+    padding:25px;
+    animation:pop .5s ease;
+}
+
+.message h2{
+    color:#a33ccf;
+    margin-bottom:10px;
+}
+
+.message p{
+    color:#6d4c7d;
+    font-size:20px;
+    line-height:1.6;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.stars{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.footer{
+    margin-top:25px;
+    color:#999;
+    font-size:14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%;animation-delay:0s;">💜</div>
+<div class="heart" style="left:25%;animation-delay:2s;">🩷</div>
+<div class="heart" style="left:40%;animation-delay:4s;">💜</div>
+<div class="heart" style="left:60%;animation-delay:1s;">🩷</div>
+<div class="heart" style="left:80%;animation-delay:3s;">💜</div>
+<div class="heart" style="left:92%;animation-delay:5s;">🩷</div>
+
+
+<div class="container">
+
+    <h1>🌙 Bedtime Choice 🌸</h1>
+
+    <p class="subtitle">
+        It's getting late...<br>
+        What would you like to do?
+    </p>
+
+
+    <button id="sleepBtn" onclick="sleepEarly()">
+        🌙 Sleep Early
+    </button>
+
+
+    <button id="stayBtn" disabled>
+        🌃 Stay Late at Night ❌
+    </button>
+
+
+    <div class="message" id="message">
+
+        <div class="stars">
+            🌙✨💜✨🌙
+        </div>
+
+        <h2>Goodnight, Edrian!</h2>
+
+        <p>
+            You made the right choice.<br><br>
+            Sleep well. 🫶🏻🫶🏻💜
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        Made with 💜
+    </div>
+
+</div>
+
+
+<script>
+
+function sleepEarly(){
+
+    let sleepButton = document.getElementById("sleepBtn");
+
+    sleepButton.innerHTML = "✅ Great Choice!";
+
+    sleepButton.style.background = "#b57edc";
+
+    sleepButton.onclick = function(){
+        showGoodnight();
+    };
+
+}
+
+
+function showGoodnight(){
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("sleepBtn").disabled = true;
+
+    document.getElementById("sleepBtn").style.cursor = "default";
+
+}
+
+</script>
+
+
+</body>
+</html>
